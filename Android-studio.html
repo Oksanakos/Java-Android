@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>Программирование мобильных приложений</title>
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="stylesheet" href="./dist/reset.css" />
+    <link rel="stylesheet" href="./dist/reveal.css" />
+    <link rel="stylesheet" href="./dist/theme/serif.css" id="theme" />
+    <link rel="stylesheet" href="./css/highlight/androidstudio.css" />
+
+
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides"><section  data-markdown><script type="text/template">### Android Studio
+
+![Android studio](assets/android-studio/logo.png)
+
+[все лекции](https://github.com/dmitryweiner/android-lectures/blob/master/README.md)
+
+[видео](https://youtu.be/DcP5jGnij1o)</script></section><section  data-markdown><script type="text/template">
+### Где скачать?
+* [Качать здесь](https://developer.android.com/studio#downloads).
+* Доступные операционные системы:
+  * Linux
+  * Windows
+  * MacOS</script></section><section  data-markdown><script type="text/template">  
+### Запуск
+![Песец](assets/android-studio/startup.png)</script></section><section  data-markdown><script type="text/template">
+### Начальный экран
+![Startup screen](assets/android-studio/startup-2.png)</script></section><section  data-markdown><script type="text/template">
+### Выбор типа приложения
+![Choose activity](assets/android-studio/choose-activity.png)</script></section><section  data-markdown><script type="text/template">
+### Выбор языка
+![choose language](assets/android-studio/choose-language.png)</script></section><section  data-markdown><script type="text/template">
+### Свежесозданное приложение
+![Свежесозданное приложение](assets/android-studio/app.png)</script></section><section  data-markdown><script type="text/template">
+### Настройка эмулятора
+* Tools -> Device manager -> Create device
+
+![Create device](assets/android-studio/device.png)</script></section><section  data-markdown><script type="text/template">
+### Настройка эмулятора
+* Надо скачать эмулятор ОС. Рекомендую Android 11 (API 30):
+
+![OS](assets/android-studio/os.png)</script></section><section  data-markdown><script type="text/template">
+### Подключение телефона по USB
+* Войти в "Developer options" в настройках. Для разных оболочек это делается по-разному,
+обычно [множественными кликами на версию билда в настройках](https://www.digitaltrends.com/mobile/how-to-get-developer-options-on-android/).
+* В Developer options выбрать следующие опции:
+  * USB debugging.
+  * Install via USB.</script></section><section  data-markdown><script type="text/template">  
+![developer-options](assets/android-studio/developer-options.png)
+</script></section><section  data-markdown><script type="text/template">
+### Компиляция в `*.APK`
+* Чтобы работала компиляция в APK, что может понадобиться для публикации приложения,
+необходимо поставить следующие пакеты.
+* Tools -> SDK Manager -> вкладка SDK Tools:
+  * Android SDK Platform Tools</script></section><section  data-markdown><script type="text/template">
+![SDK Tools](assets/android-studio/sdk.png)</script></section><section  data-markdown><script type="text/template">
+### Где лежит APK?
+![locate](assets/android-studio/locate.png)</script></section><section  data-markdown><script type="text/template">
+### Debug
+* При нажатии на 🪲 попадаем в режим дебага.
+* Дебаггер останавливается на точках останова (красная точка слева от кода).
+* Можно смотреть значения переменных.</script></section><section  data-markdown><script type="text/template">
+![](assets/android-studio/debug.png)</script></section><section  data-markdown><script type="text/template">
+### Логи
+* Во время работы приложение может [писать в логи](https://developer.android.com/reference/android/util/Log)
+  с помощью конструкции:
+
+```kotlin
+companion object {
+    @JvmField val TAG: String = MyClass::class.java.simpleName
+}
+
+Log.d(TAG, "Я написал в логи!")
+```
+* 
+* `.d` уровень логгирования DEBUG, [бывают](https://developer.android.com/studio/debug/am-logcat#WriteLogs) (по степени серьёзности):
+```kotlin
+Log.v //    VERBOSE;
+Log.d //    DEBUG;
+Log.i //    INFO;
+Log.w //    WARN;
+Log.e //    ERROR;
+Log.a //    ASSERT;
+```
+* По ним можно фильтровать.</script></section><section  data-markdown><script type="text/template">
+### Логи
+![](assets/android-studio/logs.png)</script></section><section  data-markdown><script type="text/template">
+### Полезные ссылки
+* https://developer.android.com/studio/intro</script></section></div>
+    </div>
+
+    <script src="./dist/reveal.js"></script>
+
+    <script src="./plugin/markdown/markdown.js"></script>
+    <script src="./plugin/highlight/highlight.js"></script>
+    <script src="./plugin/zoom/zoom.js"></script>
+    <script src="./plugin/notes/notes.js"></script>
+    <script src="./plugin/math/math.js"></script>
+    <script>
+      function extend() {
+        var target = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (source.hasOwnProperty(key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      }
+
+      // default options to init reveal.js
+      var defaultOptions = {
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        transition: 'default', // none/fade/slide/convex/concave/zoom
+        slideNumber: true,
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealZoom,
+          RevealNotes,
+          RevealMath
+        ]
+      };
+
+      // options from URL query string
+      var queryOptions = Reveal().getQueryHash() || {};
+
+      var options = extend(defaultOptions, {}, queryOptions);
+    </script>
+
+
+    <script>
+      Reveal.initialize(options);
+    </script>
+  </body>
+</html>

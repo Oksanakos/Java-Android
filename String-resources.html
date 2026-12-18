@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>Программирование мобильных приложений</title>
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="stylesheet" href="./dist/reset.css" />
+    <link rel="stylesheet" href="./dist/reveal.css" />
+    <link rel="stylesheet" href="./dist/theme/serif.css" id="theme" />
+    <link rel="stylesheet" href="./css/highlight/androidstudio.css" />
+
+
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides"><section  data-markdown><script type="text/template">### 📝 Использование строковых ресурсов в приложении
+
+[все лекции](https://github.com/dmitryweiner/android-lectures/blob/master/README.md)</script></section><section  data-markdown><script type="text/template">
+### Типы строковых ресурсов
+* String - просто строка.
+* String array - набор строк.
+* Quantity strings - строки с числительными (для плюрализации).</script></section><section  data-markdown><script type="text/template">
+### Использование строк
+* Строки лежат в файле `res/values/strings.xml`:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hello">Hello!</string>
+</resources>
+```
+
+* Использование в коде:
+```kotlin
+val s = resources.getText(R.string.hello)
+println(s) // "Hello!"
+```</script></section><section  data-markdown><script type="text/template">
+### Использование строк лейаутах
+
+```xml
+<TextView
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/hello" />
+```
+
+<input type="text" value="Hello!" /></script></section><section  data-markdown><script type="text/template">
+### Строки с переносами
+* Строку с переносами можно обернуть в двойные кавычки `""`:
+```xml
+<resources>
+    <string name="multiline_text">"олег работал программистом
+четыре года восемь дней
+одиннадцать часов пятнадцать
+минут и сорок пять секунд"</string>
+</resources>
+```</script></section><section  data-markdown><script type="text/template">
+### Массивы строк
+
+* Набор строк, объединённых одним смыслом, можно хранить в массиве:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="planets">
+        <item>Меркурий</item>
+        <item>Венера</item>
+        <item>Земля</item>
+        <item>Марс</item>
+    </string-array>
+</resources>
+```
+
+* Использование в коде:
+
+```kotlin
+val planets: Array = resources.getStringArray(R.array.planets)
+printr(planets.joinToString(",")) // Меркурий, Венера, Земля, Марс
+```</script></section><section  data-markdown><script type="text/template">
+### Массивы строк
+
+* Тот же массив можно использовать прямо в лейауте:
+
+```xml
+<Spinner
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:entries="@array/planets"
+/>
+```</script></section><section  data-markdown><script type="text/template">
+### Шаблонные строки с параметрами
+
+* Иногда бывает нужно вставлять в строки какие-нибудь подстроки (например, имя). 
+Это можно делать с помощью конструкций вида `%1$s`:
+
+```xml
+<string name="welcome_message">
+    Привет, %1$s! У вас %2$d новых сообщений.
+</string>
+```</script></section><section  data-markdown><script type="text/template">
+### Шаблонные строки с параметрами
+
+* `%[parameter_index$][format_type]`:
+  * `parameter index` - Номер параметра (чтоб отличать их, если порядок изменится в другом языке).
+  * `format type` - тип параметра:
+    * `s` - string.
+    * `d` - decimal integer.
+    * `f` - floating point number.</script></section><section  data-markdown><script type="text/template">
+### Шаблонные строки с параметрами
+
+* Наполнение параметров значениями:
+
+```kotlin
+// R.string.welcome_message = "Привет, %1$s! У вас %2$d новых сообщений."
+val s = resources.getText(
+    R.string.welcome_message, 
+    "Вася", // первый параметр
+    6 // второй параметр
+)
+println(s) // "Привет, Вася! У вас 6 новых сообщений."
+```</script></section><section  data-markdown><script type="text/template">
+### Плюрализация
+
+* Если нужно выводить разные строки в зависимости от количества:
+  * У вас 0 новых сообщений.
+  * У вас 1 новое сообщение.
+  * У вас 2 новых сообщения.
+  * У вас 99 новых сообщений.
+* Это можно сделать с помощью:
+
+```xml
+<plurals name="messages">
+    <item quantity="zero">У вас %1$d новых сообщений.</item>
+    <item quantity="one">У вас %1$d новое сообщение.</item>
+    <item quantity="two">У вас %1$d новых сообщения.</item>
+    <item quantity="few">У вас %1$d новых сообщения.</item>
+    <item quantity="other">У вас %1$d новых сообщений.</item>
+</plurals>
+```</script></section><section  data-markdown><script type="text/template">
+### Плюрализация
+* Варианты `quantity`:
+  * "zero" - 0
+  * "one" - 1
+  * "two" - 2
+  * "few" - 2, 3, 4
+  * "many" - > 4
+  * "other" - любое другое число
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plural_name">
+        <item quantity=["zero" | "one" | "two" | "few" | "many" | "other"]>text_string</item>
+    </plurals>
+</resources>
+```</script></section><section  data-markdown><script type="text/template">
+### Плюрализация
+
+* Использование в коде:
+
+```kotlin
+val s = resources.getQuantityString(
+    R.plurals.messages, 
+    3, // количество 
+    3  // что выводить
+)
+println(s) // "У вас 3 новых сообщения."
+```
+
+```kotlin
+val s = resources.getQuantityString(
+    R.plurals.messages, 
+    0, // количество 
+    0  // что выводить
+)
+println(s) // "У вас 0 новых сообщений."
+```</script></section><section  data-markdown><script type="text/template">
+### Мультиязычность
+
+* На устройстве можно выбрать язык интерфейса.
+* Приложение может подстраиваться под выбранный язык, изменяя текстовые сообщения
+и даже ориентацию интерфейса.
+* Для этого надо создать дополнительные каталоги с ресурсами на разных языках (с постфиксом кодом страны):
+  * values/strings.xml - английский (дефолт).
+  * values_ru/strings.xml - русский.
+  * values_uz/strings.xml - узбекский.
+  * и т.д.</script></section><section  data-markdown><script type="text/template">
+### Мультиязычность
+
+![](assets/resources/string.png)
+
+[Подробнее](https://www.tutlane.com/tutorial/android/android-localization-multi-language-with-examples)</script></section><section  data-markdown><script type="text/template">
+### Мультиязычность
+
+Удобно пользоваться встроенным в Android Studio 
+[редактором переводов](https://developer.android.com/studio/write/translations-editor):
+
+![](assets/resources/translation.png)</script></section><section  data-markdown><script type="text/template">
+### Полезные ссылки
+* https://developer.android.com/guide/topics/resources/string-resource
+* https://stackoverflow.com/questions/3656371/is-it-possible-to-have-placeholders-in-strings-xml-for-runtime-values
+* https://www.tutlane.com/tutorial/android/android-localization-multi-language-with-examples
+</script></section></div>
+    </div>
+
+    <script src="./dist/reveal.js"></script>
+
+    <script src="./plugin/markdown/markdown.js"></script>
+    <script src="./plugin/highlight/highlight.js"></script>
+    <script src="./plugin/zoom/zoom.js"></script>
+    <script src="./plugin/notes/notes.js"></script>
+    <script src="./plugin/math/math.js"></script>
+    <script>
+      function extend() {
+        var target = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (source.hasOwnProperty(key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      }
+
+      // default options to init reveal.js
+      var defaultOptions = {
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        transition: 'default', // none/fade/slide/convex/concave/zoom
+        slideNumber: true,
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealZoom,
+          RevealNotes,
+          RevealMath
+        ]
+      };
+
+      // options from URL query string
+      var queryOptions = Reveal().getQueryHash() || {};
+
+      var options = extend(defaultOptions, {}, queryOptions);
+    </script>
+
+
+    <script>
+      Reveal.initialize(options);
+    </script>
+  </body>
+</html>
